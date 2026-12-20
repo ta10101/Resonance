@@ -1,0 +1,13 @@
+[package]
+name = "frequency_integrity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hdi = "=0.8.2"
+holochain_serialized_bytes = "0.0.57"
+serde = { version = "1", features = ["derive"] }

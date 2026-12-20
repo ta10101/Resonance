@@ -1,0 +1,14 @@
+[package]
+name = "frequency_coordinator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hdk = "=0.7.2"
+frequency_integrity = { path = "../frequency_integrity" }
+holochain_serialized_bytes = "0.0.57"
+serde = { version = "1", features = ["derive"] }

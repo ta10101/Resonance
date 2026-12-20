@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.happ binary
+*.dna binary
+*.webhapp binary
+*.wasm binary
+*.woff binary
+*.woff2 binary

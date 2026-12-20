@@ -1,0 +1,6 @@
+manifest_version: "0"
+name: resonance
+ui:
+  path: "../../web/resonance-ui.zip"
+happ:
+  path: "./resonance.happ"

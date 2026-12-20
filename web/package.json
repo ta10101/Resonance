@@ -1,0 +1,19 @@
+{
+  "name": "resonance-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test audio/*.test.js",
+    "package:webhapp": "npm run build && (cd dist && zip -q -FS -r ../resonance-ui.zip .) && hc web-app pack --recursive ../backend/workdir --output ../backend/workdir/resonance.webhapp"
+  },
+  "dependencies": {
+    "@holochain/client": "0.21.2",
+    "@soundtouchjs/audio-worklet": "2.1.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
+  }
+}

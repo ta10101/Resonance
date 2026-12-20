@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="Locally synthesized sleep soundscapes and peer-shared frequency recipes."
+    />
+    <title>Resonance — sleep soundscapes</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Resonance home">resonance<span>.</span></a>
+        <div class="topbar-actions">
+          <span id="connection-indicator" class="connection-indicator">Local audio ready</span>
+          <button id="dim-toggle" class="quiet-button" type="button" aria-pressed="false">
+            Dim to black
+          </button>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">LOCAL SOUND · SHARED RECIPES</p>
+        <h1 id="page-title">A quieter place to land.</h1>
+        <p class="intro-copy">
+          Frequencies are synthesized on this device. Share small recipes peer-to-peer;
+          audio files stay local.
+        </p>
+      </section>
+
+      <section class="panel player-panel" aria-labelledby="player-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SOUND ENGINE</p>
+            <h2 id="player-title">Frequency player</h2>
+          </div>
+          <output id="frequency-readout" class="number-readout" aria-live="polite">432 Hz</output>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Frequency presets">
+          <button class="preset active" data-hz="432" type="button" aria-pressed="true">432</button>
+          <button class="preset" data-hz="528" type="button" aria-pressed="false">528</button>
+          <button class="preset" data-hz="639" type="button" aria-pressed="false">639</button>
+          <button class="preset" data-hz="741" type="button" aria-pressed="false">741</button>
+        </div>
+
+        <div class="control-row">
+          <button id="play-toggle" class="primary-button" type="button">Start sound</button>
+          <label class="range-control" for="volume">
+            <span>Level</span>
+            <input id="volume" type="range" min="0" max="0.5" step="0.01" value="0.15" />
+          </label>
+        </div>
+
+        <div class="settings-grid">
+          <label class="check-control">
+            <input id="binaural-toggle" type="checkbox" />
+            <span>Binaural offset</span>
+          </label>
+          <label class="field compact-field" for="binaural-offset">
+            <span>Offset (Hz)</span>
+            <input id="binaural-offset" type="number" min="0" max="40" step="0.1" value="4" />
+          </label>
+          <label class="field compact-field" for="sleep-timer">
+            <span>Sleep timer</span>
+            <select id="sleep-timer">
+              <option value="0">Off</option>
+              <option value="900">15 min</option>
+              <option value="1800">30 min</option>
+              <option value="3600">60 min</option>
+              <option value="5400">90 min</option>
+              <option value="7200">120 min</option>
+            </select>
+          </label>
+          <output id="timer-readout" class="number-readout timer-readout">--:--</output>
+        </div>
+        <p id="audio-status" class="status-line" aria-live="polite">
+          Select a preset, then start playback.
+        </p>
+      </section>
+
+      <section class="panel track-panel" aria-labelledby="track-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">BRING YOUR OWN AUDIO</p>
+            <h2 id="track-title">Local track frequency controls</h2>
+          </div>
+          <span class="local-badge">NEVER UPLOADED</span>
+        </div>
+        <label class="field" for="track-file">
+          <span>Choose an audio file from this device</span>
+          <input id="track-file" type="file" accept="audio/*" />
+        </label>
+        <audio id="track-player" controls preload="none"></audio>
+        <button id="clear-track" class="quiet-button" type="button" disabled>
+          Remove track from player
+        </button>
+        <div class="track-frequency-controls">
+          <label class="field" for="track-frequency">
+            <span>Selected frequency</span>
+            <select id="track-frequency" disabled>
+              <option value="432">432 Hz</option>
+              <option value="528">528 Hz</option>
+              <option value="639">639 Hz</option>
+              <option value="741">741 Hz</option>
+            </select>
+          </label>
+          <label class="field" for="track-frequency-mode">
+            <span>Apply to music</span>
+            <select id="track-frequency-mode" disabled>
+              <option value="overlay">Add a tone; keep music unchanged</option>
+              <option value="pitch-shift">Shift pitch; preserve duration</option>
+            </select>
+          </label>
+          <button id="track-frequency-toggle" class="secondary-button" type="button" disabled>
+            Apply selected frequency
+          </button>
+        </div>
+        <p id="track-frequency-description" class="frequency-note" aria-live="polite">
+          432 Hz is often described as relaxing or grounding in wellness contexts; evidence for
+          healing or brainwave synchronization is not established.
+        </p>
+        <p class="retune-readout">
+          These are audible pitch frequencies, not brainwave rates. Tone mode adds a quiet sine
+          under the music. Pitch-shift mode changes the track's pitch and key while preserving its
+          duration, treating A4=440 Hz as its starting reference; large shifts can sound
+          substantially different. Audio stays on this device.
+        </p>
+      </section>
+
+      <section class="panel recipe-panel" aria-labelledby="recipes-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PEER-TO-PEER</p>
+            <h2 id="recipes-title">Frequency recipes</h2>
+          </div>
+          <div class="recipe-header-actions">
+            <button id="clear-drafts" class="quiet-button" type="button">
+              Clear local drafts
+            </button>
+            <button id="refresh-recipes" class="quiet-button" type="button" disabled>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <p class="section-copy">
+          Recipes contain settings only—never audio. Connect to a Holochain app interface to
+          browse and publish shared recipes.
+        </p>
+
+        <form id="recipe-form" class="recipe-form">
+          <label class="field" for="recipe-title">
+            <span>Recipe title</span>
+            <input id="recipe-title" name="title" maxlength="160" placeholder="A quiet night" required />
+          </label>
+          <div class="form-grid">
+            <label class="field" for="recipe-language">
+              <span>Language</span>
+              <input id="recipe-language" name="language" maxlength="35" value="en" required />
+            </label>
+            <label class="field" for="recipe-tags">
+              <span>Tags</span>
+              <input id="recipe-tags" name="tags" placeholder="sleep, ambient" />
+            </label>
+            <label class="field" for="recipe-duration">
+              <span>Segment (seconds)</span>
+              <input id="recipe-duration" name="duration" type="number" min="1" max="86400" value="1800" required />
+            </label>
+          </div>
+          <button class="primary-button" type="submit">Save recipe</button>
+        </form>
+
+        <p id="recipe-status" class="status-line" aria-live="polite">
+          Recipes remain local until you connect to your hApp.
+        </p>
+        <div id="recipe-list" class="recipe-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel connection-panel" aria-labelledby="connection-title">
+        <details>
+          <summary id="connection-title">Connect to a Holochain app</summary>
+          <div class="connection-form">
+            <label class="field" for="app-ws-url">
+              <span>App WebSocket URL</span>
+              <input id="app-ws-url" type="url" value="ws://127.0.0.1:8888" />
+            </label>
+            <label class="field" for="app-ws-token">
+              <span>App authentication token (optional)</span>
+              <input
+                id="app-ws-token"
+                type="password"
+                autocomplete="off"
+                placeholder="Token is kept in memory only"
+              />
+            </label>
+            <div class="control-row">
+              <button id="connect-toggle" class="secondary-button" type="button">Connect</button>
+              <span id="connection-status" class="status-line" aria-live="polite">
+                Requires an enabled Resonance hApp and an attached app interface.
+              </span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <footer>
+        <p>Listening experience only. No medical or curing claims.</p>
+      </footer>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
