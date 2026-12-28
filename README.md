@@ -2,6 +2,17 @@
 
 Resonance is a local-first Holochain hApp prototype for locally synthesized sleep soundscapes and peer-shared frequency recipes. It makes no medical or curing claims.
 
+## Screenshots
+
+![The frequency player with four presets, level, binaural offset and sleep timer](docs/screenshots/player.jpg)
+
+<details>
+<summary>Recipes saved on the device (example data)</summary>
+
+![Two example recipes saved as local drafts](docs/screenshots/recipes.jpg)
+
+</details>
+
 ## Architecture
 
 - `backend/zomes/frequency_integrity` defines and validates the small `FrequencyRecipe` entries. The DHT contains recipe metadata and Holochain relationship links only; audio bytes are never part of a zome payload.
