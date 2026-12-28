@@ -13,7 +13,7 @@ The pitch-shift mode treats the selected frequency as the target A4 reference, s
 
 ## Versions and references
 
-The backend pins HDK `0.7.2` and its compatible HDI `0.8.2`. The Holochain 0.7 release line's latest stable release is `0.7.2`; `0.7.3-rc.0` is a prerelease. The checked-in Nix flake follows the official Holonix `main-0.7` template and its generated `flake.lock` pins the resolved development environment. The installed `hc` command reports `0.7.2`.
+The backend pins HDK `0.7.2` and the matching HDI `0.8.2`. The Nix flake follows the official Holonix `main-0.7` template, and `flake.lock` pins the development environment.
 
 The JavaScript app pins `@holochain/client` `0.21.2`, from the client project's 0.21 line documented as compatible with Holochain 0.7.x.
 
